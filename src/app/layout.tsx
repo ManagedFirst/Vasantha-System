@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { Plus_Jakarta_Sans, Inter } from 'next/font/google'
-import Script from 'next/script'
-import '@/styles/globals.css'
+import './globals.css'
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -14,8 +13,6 @@ const inter = Inter({
   variable: '--font-body',
   display: 'swap',
 })
-
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID
 
 export const metadata: Metadata = {
   title: {
@@ -35,24 +32,14 @@ export const metadata: Metadata = {
     siteName: 'Vasantha Advanced Systems',
     locale: 'en_IN',
     type: 'website',
-    images: [{ url: '/images/factory-floor.jpg', width: 1200, height: 630 }],
+    images: [{ url: '/images/factory-floor.png', width: 1200, height: 630 }],
   },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${plusJakartaSans.variable} ${inter.variable}`}>
-      <head>
-        {GTM_ID && (
-          <Script src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} strategy="afterInteractive" />
-        )}
-      </head>
-      <body className="font-body bg-surface text-text antialiased">
-        {GTM_ID && (
-          <noscript>
-            <iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} />
-          </noscript>
-        )}
+      <body>
         {children}
       </body>
     </html>

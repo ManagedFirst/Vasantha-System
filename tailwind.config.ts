@@ -2,9 +2,33 @@ import type { Config } from 'tailwindcss'
 
 const config: Config = {
   content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
+  safelist: [
+    // Dynamic reveal delay classes used with template literals
+    'reveal-delay-1',
+    'reveal-delay-2',
+    'reveal-delay-3',
+    'reveal-delay-4',
+    'reveal-delay-5',
+    'reveal-delay-6',
+    // Dynamic hero animation classes
+    'hero-fade-up-1',
+    'hero-fade-up-2',
+    'hero-fade-up-3',
+    'hero-fade-up-4',
+    'hero-fade-right',
+    // Utility classes used dynamically
+    'reveal',
+    'visible',
+    'card-hover',
+    'img-zoom-wrap',
+    'btn-primary',
+    'btn-secondary',
+    'btn-outline',
+    'animate-marquee',
+    'bg-grid',
+    'section',
   ],
   theme: {
     extend: {
@@ -30,27 +54,8 @@ const config: Config = {
         heading: ['var(--font-heading)', 'sans-serif'],
         body: ['var(--font-body)', 'sans-serif'],
       },
-      fontSize: {
-        hero: 'clamp(2.5rem, 5vw, 4rem)',
-        section: 'clamp(1.75rem, 3vw, 2.5rem)',
-      },
       maxWidth: {
         container: '1280px',
-      },
-      animation: {
-        marquee: 'marquee 30s linear infinite',
-        'fade-up': 'fadeUp 0.4s ease forwards',
-        'counter': 'counter 2s ease-out forwards',
-      },
-      keyframes: {
-        marquee: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
-        fadeUp: {
-          '0%': { opacity: '0', transform: 'translateY(16px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
       },
     },
   },
